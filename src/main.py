@@ -12,14 +12,18 @@ import tempfile
 # 6. rename that recently created output with the name of the files before
 # 6. Turn the csvs into a single xlsx again
 
-input = Path("src/Input")
-csvs = input / "csv"
-output = Path("src/Output")
+INPUT_SOURCE = Path("src/Input")
+OUTPUT_SOURCE = Path("src/Output")
+CSV_SOURCE = INPUT_SOURCE / "csv"
 
 # Structured in seperate functions to allow for sequential running i.e. modifying csv list before running r code and merging
 
 def main():
-    split.splitExcel(input, csvs)
+    split.splitExcel(INPUT_SOURCE, CSV_SOURCE)
+
+    
+
+
 
 if __name__ == "__main__":
     main()
