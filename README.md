@@ -5,6 +5,9 @@ Takes xslx files of experimenter-coded data and returns a merged .xslx that high
 ## Installation
 
 ```bash
+
+# You will need both R and Python installed on your computer for this to run
+
 git clone https://github.com/ISCL-Lab/coding-consolidation.git
 cd coding-consolidation
 python -m venv .venv

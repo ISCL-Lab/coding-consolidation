@@ -4,7 +4,7 @@ import openpyxl as opxl
 # commented part is just for if you want to have it return the filepaths for all the individual folders of csvs
 
 def splitExcel(input_path, output_path):
-    # output_folders = []
+    output_folders = []
 
     for file_path in input_path.glob("*.xlsx"):
 
@@ -27,6 +27,6 @@ def splitExcel(input_path, output_path):
         finally:
             sheets.close()
 
-    #     output_folders.append(sub_folder) 
+        output_folders.append(sub_folder) 
 
-    # return output_folders 
+    return output_folders 

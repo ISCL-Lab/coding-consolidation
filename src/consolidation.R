@@ -2,14 +2,22 @@ library(dplyr)
 library(tibble)
 
 args <- commandArgs(trailingOnly = TRUE)
-output_source <- args[length(args)]
+output_source <- args[6]
 
 # import all files
-code_1 <- read.csv(args[1])
-code_2 <- read.csv(args[2])
-code_3 <- read.csv(args[3])
-code_4 <- read.csv(args[4])
-robot_code <- read.csv(args[5])
+# name <- "FUSL000001 (2007-03-05)(Cleaned.csv"
+# code_1 <- read.csv("src/Input/csv/Fake_Robocode/FUSL000001 (2007-03-05)(Cleaned.csv")
+# code_2 <- read.csv("src/Input/csv/Jaewon Cha Alignment Coding Aug 2026 (1)/FUSL000001 (2007-03-05)(Cleaned.csv")
+# code_3 <- read.csv("src/Input/csv/Jasmine Alignment Coding Aug 2026 Sheets Ver/FUSL000001 (2007-03-05)(Cleaned.csv")
+# code_4 <- read.csv("src/Input/csv/Maximilian_coding_sheet/FUSL000001 (2007-03-05)(Cleaned.csv")
+# robot_code <- read.csv("src/Input/csv/Samarah Coding/FUSL000001 (2007-03-05)(Cleaned.csv")
+name <- args[1]
+code_1 <- read.csv("src/Input/csv/Fake_Robocode/FUSL000001 (2007-03-05)(Cleaned.csv")
+code_2 <- read.csv("src/Input/csv/Jaewon Cha Alignment Coding Aug 2026 (1)/FUSL000001 (2007-03-05)(Cleaned.csv")
+code_3 <- read.csv("src/Input/csv/Jasmine Alignment Coding Aug 2026 Sheets Ver/FUSL000001 (2007-03-05)(Cleaned.csv")
+code_4 <- read.csv("src/Input/csv/Maximilian_coding_sheet/FUSL000001 (2007-03-05)(Cleaned.csv")
+robot_code <- read.csv("src/Input/csv/Samarah Coding/FUSL000001 (2007-03-05)(Cleaned.csv")
+
 
 # create new data frame with differences
 transcript_text <- code_1[ , 1]
@@ -49,4 +57,4 @@ for(j in 1:nrow(differences)){
 }
 
 # export file
-write.csv(differences, file = paste(output_source, "/differences.csv"))
+write.csv(differences, file = paste0(paste0("src/Output", "/"), name))

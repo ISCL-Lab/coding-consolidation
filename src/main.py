@@ -1,7 +1,11 @@
 from pathlib import Path
+from pathlib import PureWindowsPath
+import subprocess
 import split
-import shutil
-import tempfile
+import merge
+import os
+import posixpath
+import json
 # Input: a bunch of .xslx files...
 # 1. Split each .xslx into a subfolder that contain .csvs for every sheet
 # 2. If not every subfolder has the same # of files, throw error
@@ -15,13 +19,42 @@ import tempfile
 INPUT_SOURCE = Path("src/Input")
 OUTPUT_SOURCE = Path("src/Output")
 CSV_SOURCE = INPUT_SOURCE / "csv"
+SCRIPT_SOURCE = Path("src/consolidation.R")
 
 # Structured in seperate functions to allow for sequential running i.e. modifying csv list before running r code and merging
 
-def main():
-    split.splitExcel(INPUT_SOURCE, CSV_SOURCE)
+DATA_FILE = Path("data.json")
 
-    
+def main():
+    # if not DATA_FILE.is_file():
+    #     with open("data.json", "w") as f:
+    #         json.dump(split.splitExcel(INPUT_SOURCE, CSV_SOURCE), f)
+    # with open("data.json", "r") as f:
+    folders = split.splitExcel(INPUT_SOURCE, CSV_SOURCE)
+
+    if not len(folders) == 5:
+        print("Must have exactly 5 input .xslx files!")
+        return
+
+    file_lists = [sorted(os.listdir(folder))
+                  for folder in folders]
+    for files in zip(*file_lists):
+        paths = [posixpath.join(PureWindowsPath(folder).as_posix(), filename)
+                for folder, filename in zip(folders, files)]
+
+        # print(os.path.basename(paths[0]))
+        # for path in paths:
+        #     print(path)
+        
+        subprocess.run(
+            ["Rscript", SCRIPT_SOURCE.as_posix(), os.path.basename(paths[0]), *paths, OUTPUT_SOURCE],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=True)
+
+    merge.mergeExcel(OUTPUT_SOURCE)
+
+
 
 
 
