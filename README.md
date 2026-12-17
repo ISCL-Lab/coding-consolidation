@@ -34,3 +34,8 @@ Place input .xslx files into src/Input, recieve output .xslx in src/Output.
 python src/main.py
 
 ```
+
+
+## Credits
+
+Jaewon Cha & Maximilian Englert
